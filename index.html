@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blogly Journal - Interactive Blog Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="Blogly Journal home">
+      <span>B</span>
+      Blogly Journal
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#featured">Featured</a>
+      <a href="#articles">Articles</a>
+      <a href="#newsletter">Newsletter</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">Dark</button>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <p class="tagline">Interactive blog platform</p>
+        <h1>Stories, ideas, and notes in one clean space.</h1>
+        <p>
+          A modern blog homepage inspired by editorial templates, built with HTML, CSS, and JavaScript. Search, filter, bookmark, and open articles in a reading view.
+        </p>
+        <form class="hero-search" role="search">
+          <input type="search" id="search-input" placeholder="Search articles, tags, or authors..." aria-label="Search articles">
+          <button type="submit">Search</button>
+        </form>
+      </div>
+
+      <article class="hero-card reveal" id="featured">
+        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80" alt="Laptop with notebook on a desk">
+        <div class="hero-card-copy">
+          <span class="pill">Featured</span>
+          <h2>How to build a writing habit that actually survives busy weeks</h2>
+          <p>Simple systems for planning, drafting, and publishing without waiting for perfect motivation.</p>
+          <button class="read-featured" type="button">Read featured post</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="category-strip" aria-label="Blog categories">
+      <button class="category active" type="button" data-category="all">All</button>
+      <button class="category" type="button" data-category="design">Design</button>
+      <button class="category" type="button" data-category="tech">Tech</button>
+      <button class="category" type="button" data-category="travel">Travel</button>
+      <button class="category" type="button" data-category="productivity">Productivity</button>
+      <button class="category" type="button" data-category="culture">Culture</button>
+    </section>
+
+    <section class="article-section" id="articles">
+      <div class="section-title reveal">
+        <p class="tagline">Latest posts</p>
+        <h2>Browse the journal</h2>
+      </div>
+      <div class="article-tools reveal">
+        <p id="article-count">Showing all posts</p>
+        <select id="sort-select" aria-label="Sort articles">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="short">Shortest reads</option>
+        </select>
+      </div>
+      <div class="articles-grid" aria-live="polite"></div>
+      <p class="empty-state" hidden>No posts found. Try another search or category.</p>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <div class="newsletter-copy reveal">
+        <p class="tagline">Newsletter</p>
+        <h2>Get the next good idea in your inbox.</h2>
+        <p>Subscribe for weekly articles about design, technology, creativity, and student projects.</p>
+      </div>
+      <form class="newsletter-form reveal">
+        <input type="email" placeholder="yourmail@example.com" aria-label="Email address" required>
+        <button type="submit">Subscribe</button>
+      </form>
+    </section>
+  </main>
+
+  <aside class="toast" aria-live="polite"></aside>
+
+  <div class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="close-modal" type="button" aria-label="Close article">x</button>
+      <img id="modal-image" src="" alt="">
+      <div class="modal-content">
+        <p class="tagline" id="modal-meta"></p>
+        <h2 id="modal-title"></h2>
+        <p id="modal-intro"></p>
+        <div id="modal-body"></div>
+      </div>
+    </article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
